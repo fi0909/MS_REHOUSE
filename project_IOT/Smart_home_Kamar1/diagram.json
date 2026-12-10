@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "author": "Muhamad Luthfi Taufikurrahman",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 9.6, "left": 4.84, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -0.8,
+      "left": 150.6,
+      "rotate": 90,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": -67.2,
+      "left": 19.2,
+      "attrs": { "text": "KAMAR 1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 131,
+      "left": 172.8,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": 2.28,
+      "left": -158.7,
+      "rotate": 270,
+      "attrs": { "delayTime": "30" }
+    },
+    {
+      "type": "wokwi-vcc",
+      "id": "vcc1",
+      "top": 191.04,
+      "left": 153.8,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-vcc",
+      "id": "vcc2",
+      "top": 123.84,
+      "left": -76.6,
+      "rotate": 180,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "led1:A", "esp:23", "green", [ "h0", "v-9.6", "h38.4", "v38.4" ] ],
+    [ "esp:GND.2", "led1:C", "black", [ "v-9.6" ] ],
+    [ "pir1:OUT", "esp:12", "green", [ "h67.2", "v0.14" ] ],
+    [ "btn1:1.l", "esp:2", "green", [ "h-48", "v28.8" ] ],
+    [ "esp:GND.3", "btn1:1.l", "black", [ "h57.6", "v48" ] ],
+    [ "btn1:2.l", "vcc1:VCC", "red", [ "h0" ] ],
+    [ "pir1:VCC", "vcc2:VCC", "red", [ "h0" ] ],
+    [ "pir1:GND", "esp:GND.2", "black", [ "h67.2", "v-57.34", "h105.6" ] ]
+  ],
+  "dependencies": {}
+}
